@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Checkout · Pix Payment Components</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body class="page-checkout">
+    <div class="ambient" aria-hidden="true">
+      <div class="speedlines speedlines-l"></div>
+      <div class="speedlines speedlines-r"></div>
+      <span class="orb orb-a"></span>
+      <span class="orb orb-b"></span>
+      <span class="orb orb-c"></span>
+      <span class="streak streak-1"></span>
+      <span class="streak streak-2"></span>
+      <span class="streak streak-3"></span>
+      <span class="streak streak-4"></span>
+      <span class="spark s1"></span>
+      <span class="spark s2"></span>
+      <span class="spark s3"></span>
+      <span class="spark s4"></span>
+      <span class="spark s5"></span>
+      <span class="spark s6"></span>
+    </div>
+    <div class="app-shell">
+      <nav class="topnav" aria-label="Primary">
+        <a class="brand" href="./">
+          <span class="brand-mark">Pix</span>
+          <span class="brand-sub">Components</span>
+        </a>
+        <div class="nav-links">
+          <a class="nav-link active" href="./" aria-current="page">Checkout</a>
+          <a class="nav-link" href="./setup.html">Setup</a>
+        </div>
+      </nav>
+
+      <header class="page-header checkout-hero">
+        <div>
+          <p class="eyebrow">dLocal · BRL</p>
+          <h1>Checkout</h1>
+          <p class="lede">
+            Pick a subscription plan or a one-time charge, confirm what’s due today, then pay with Pix.
+          </p>
+        </div>
+        <div id="site-chip" class="site-chip" hidden>
+          <span class="chip-dot" aria-hidden="true"></span>
+          <span><strong id="chip-site">—</strong></span>
+          <span class="chip-sep">/</span>
+          <span id="chip-env">—</span>
+          <a href="./setup.html">Edit</a>
+        </div>
+      </header>
+
+      <div id="setup-banner" class="banner" hidden>
+        <span>Save site + both API keys on Setup before checkout.</span>
+        <a href="./setup.html">Open Setup →</a>
+      </div>
+
+      <main class="checkout-layout">
+        <section class="panel order" id="order-panel">
+          <div class="panel-head">
+            <div>
+              <h2>Plan</h2>
+              <p class="panel-desc" id="plan-desc">Catalog-driven — trial vs paid comes from the price.</p>
+            </div>
+            <div id="order-badge" class="order-badge"></div>
+          </div>
+
+          <div class="plan-block">
+            <div
+              id="checkout-type"
+              class="segmented checkout-type"
+              role="group"
+              aria-label="Checkout type"
+            >
+              <button type="button" class="segment active" data-type="subscription">Subscription</button>
+              <button type="button" class="segment" data-type="one_time">One-time</button>
+            </div>
+            <div class="catalog-row">
+              <label class="catalog-select-label">
+                <span id="item-price-label">Item price</span>
+                <select id="cfg-item-price">
+                  <option value="">Sync plans to choose…</option>
+                </select>
+              </label>
+              <button type="button" id="sync-catalog" class="ghost-btn">Sync plans</button>
+              <p id="item-price-detail" class="item-price-detail" hidden></p>
+              <p id="catalog-status" class="hint catalog-status"></p>
+            </div>
+          </div>
+
+          <div class="due-card" aria-live="polite">
+            <p class="due-label">Due today</p>
+            <p id="order-amount" class="due-today">—</p>
+            <p id="order-mode" class="due-caption">Sync plans and pick an item price</p>
+          </div>
+
+          <dl class="order-summary">
+            <div>
+              <dt>Item price</dt>
+              <dd id="order-price">—</dd>
+            </div>
+            <div id="order-trial-row">
+              <dt>Trial</dt>
+              <dd id="order-trial">—</dd>
+            </div>
+            <div>
+              <dt>Renewal</dt>
+              <dd id="order-renewal">—</dd>
+            </div>
+            <div>
+              <dt>Method</dt>
+              <dd id="order-method">Pix Automático</dd>
+            </div>
+          </dl>
+
+          <input id="cfg-amount" type="hidden" />
+          <input id="cfg-currency" type="hidden" value="BRL" />
+          <input id="cfg-frequency-unit" type="hidden" value="month" />
+          <input id="cfg-frequency-period" type="hidden" value="1" />
+
+          <button type="button" id="start-checkout" class="primary-btn">
+            Start checkout
+          </button>
+        </section>
+
+        <section class="panel checkout payment-stage">
+          <div class="panel-head">
+            <div>
+              <h2>Payment</h2>
+              <p class="panel-desc" id="status">Select a plan, then start checkout.</p>
+            </div>
+          </div>
+
+          <div class="payment-frame">
+            <div id="payment-wait" class="payment-wait">
+              <div class="wait-portal" aria-hidden="true">
+                <span class="wait-ring"></span>
+                <span class="wait-ring wait-ring-2"></span>
+                <span class="wait-core"></span>
+              </div>
+              <p class="wait-kicker">Waiting</p>
+              <p class="wait-title">Standing by</p>
+              <p class="wait-copy">
+                Sync a plan on the left — the payment form opens after you start checkout.
+              </p>
+            </div>
+            <div id="payment-component"></div>
+            <button type="button" id="pay-pix" class="primary-btn pay-pix" hidden>
+              Pay with Pix
+            </button>
+            <div id="result" class="result" hidden></div>
+          </div>
+
+          <details class="log-wrap">
+            <summary>Session log</summary>
+            <pre id="log" class="log" aria-live="polite"></pre>
+          </details>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <a href="./setup.html">Setup</a>
+        <a href="/docs/WEBHOOKS.md">Webhooks</a>
+        <a href="/docs/PIX_FAQ.md">Pix FAQ</a>
+        <a href="/README.md">README</a>
+      </footer>
+    </div>
+
+    <script type="module" src="./scripts/checkout.js"></script>
+  </body>
+</html>

@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Setup · Pix Payment Components</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body class="page-setup">
+    <div class="ambient" aria-hidden="true">
+      <div class="speedlines speedlines-l"></div>
+      <div class="speedlines speedlines-r"></div>
+      <span class="orb orb-a"></span>
+      <span class="orb orb-b"></span>
+      <span class="orb orb-c"></span>
+      <span class="streak streak-1"></span>
+      <span class="streak streak-2"></span>
+      <span class="streak streak-3"></span>
+      <span class="streak streak-4"></span>
+      <span class="spark s1"></span>
+      <span class="spark s2"></span>
+      <span class="spark s3"></span>
+      <span class="spark s4"></span>
+      <span class="spark s5"></span>
+      <span class="spark s6"></span>
+    </div>
+    <div class="app-shell">
+      <nav class="topnav" aria-label="Primary">
+        <a class="brand" href="./">
+          <span class="brand-mark">Pix</span>
+          <span class="brand-sub">Components</span>
+        </a>
+        <div class="nav-links">
+          <a class="nav-link" href="./">Checkout</a>
+          <a class="nav-link active" href="./setup.html" aria-current="page">Setup</a>
+        </div>
+      </nav>
+
+      <header class="page-header">
+        <p class="eyebrow">Connection</p>
+        <h1>Setup</h1>
+        <p class="lede">
+          Point this demo at a Chargebee site. Checkout reads these settings —
+          nothing is charged until you start a session there.
+        </p>
+      </header>
+
+      <main class="setup-layout">
+        <section class="panel setup-panel">
+          <div class="panel-head">
+            <div>
+              <h2>Environment</h2>
+              <p class="panel-desc">
+                Prod, Dev, or Predev (+ stack). Pick a CDN when you need a specific
+                Chargebee.js / Payment Components build.
+              </p>
+            </div>
+          </div>
+
+          <div class="env-block">
+            <p class="field-label">Target</p>
+            <div
+              id="env-segments"
+              class="segmented"
+              role="group"
+              aria-label="Chargebee environment"
+            >
+              <button type="button" class="segment" data-env="production">Prod</button>
+              <button type="button" class="segment" data-env="devcb">Dev</button>
+              <button type="button" class="segment" data-env="predev">Predev</button>
+            </div>
+
+            <label id="predev-stack-wrap" class="predev-stack" hidden>
+              Predev stack
+              <input id="cfg-predev-stack" placeholder="predev2" autocomplete="off" />
+              <span class="field-help">Site stack only — e.g. predev2, predev51 (not the JS host)</span>
+            </label>
+
+            <div id="cdn-wrap" class="cdn-block">
+              <p class="field-label">Chargebee.js CDN</p>
+              <div id="cdn-segments" class="segmented" role="group" aria-label="JS CDN"></div>
+              <span class="field-help">
+                Reload after changing CDN. On Predev, PC assets always come from
+                js.predev.in (same as this CDN).
+              </span>
+            </div>
+          </div>
+
+          <div class="setup-grid">
+            <label class="field">
+              Site subdomain
+              <input id="cfg-site" placeholder="acme-test" autocomplete="off" />
+            </label>
+            <label class="field">
+              Demo API base
+              <input id="cfg-api-base" value="http://localhost:8082" />
+            </label>
+            <label class="field span-2">
+              Publishable key
+              <input id="cfg-publishable-key" placeholder="test_…" autocomplete="off" />
+              <span class="field-help">Browser · Chargebee.js / Payment Components</span>
+            </label>
+            <label class="field span-2">
+              Full-access API key
+              <input
+                id="cfg-api-key"
+                type="password"
+                placeholder="full_access_…"
+                autocomplete="off"
+              />
+              <span class="field-help">
+                Same site as above · demo server uses this for Sync plans + sessions
+              </span>
+            </label>
+          </div>
+
+          <div class="resolved">
+            <div><span>API host</span> <code id="resolved-app">—</code></div>
+            <div><span>JS</span> <code id="resolved-js">—</code></div>
+            <div><span>init domain</span> <code id="resolved-domain">—</code></div>
+          </div>
+
+          <div class="setup-actions">
+            <button type="button" id="apply-setup" class="primary-btn">Save setup</button>
+            <button type="button" id="reset-setup" class="ghost-btn">Reset to env.js</button>
+            <p id="setup-status" class="hint" style="margin: 0"></p>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <a href="./">← Checkout</a>
+        <a href="/docs/WEBHOOKS.md">Webhooks</a>
+        <a href="/docs/PIX_FAQ.md">Pix FAQ</a>
+      </footer>
+    </div>
+
+    <script type="module" src="./scripts/setup.js"></script>
+  </body>
+</html>

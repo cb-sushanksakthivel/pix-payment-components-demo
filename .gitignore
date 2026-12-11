@@ -1,0 +1,6 @@
+node_modules/
+apps/client/env.js
+apps/server/env.js
+apps/server/.data/
+.DS_Store
+*.log

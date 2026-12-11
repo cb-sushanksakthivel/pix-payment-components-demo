@@ -1,0 +1,12 @@
+{
+  "name": "pix-payment-components-demo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Configurable Payment Components demo for dLocal Pix (BRL) — any Chargebee env, paid + trial variants",
+  "scripts": {
+    "dev": "pnpm --parallel --filter \"./apps/**\" run dev",
+    "dev:client": "pnpm --filter client run dev",
+    "dev:server": "pnpm --filter server run dev"
+  }
+}

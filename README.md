@@ -108,3 +108,9 @@ docs/                        guides (below)
 | [`docs/FLOWS.md`](docs/FLOWS.md) | The three flows, end to end — start here |
 | [`docs/WEBHOOKS.md`](docs/WEBHOOKS.md) | Exposing the local API and registering webhooks |
 | [`docs/PIX_FAQ.md`](docs/PIX_FAQ.md) | Short answers not covered by the flow guide |
+
+---
+
+## Author
+
+Built and maintained by **Sushank Sakthivel Nagarajan** ([@cb-sushanksakthivel](https://github.com/cb-sushanksakthivel)).
